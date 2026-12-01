@@ -142,7 +142,7 @@ export const mainNav: NavItem[] = [
       href: "/dental-tourism/apartments",
     },
   },
-  // { id: "blog", labelKey: "nav.blog", href: "/blog" },
+  { id: "blog", labelKey: "nav.blog", href: "/blog" },
 ];
 
 export const footerNav: FooterGroup[] = [
