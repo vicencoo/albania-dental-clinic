@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { connection } from "next/server";
 import { staticRoutes } from "@/content/navigation";
 import { publishedTeam } from "@/content/team";
 import { publishedTestimonials } from "@/content/testimonials";
@@ -16,6 +17,10 @@ function entries(path: AppPath, locales: readonly AppLocale[] = routing.locales)
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  // Build per request (not once at deploy) so new Sanity posts show up.
+  // getPostSlugs is still cached for about a minute.
+  await connection();
+
   const dynamicRoutes: AppPath[] = [
     ...treatmentCategories.map((c) => `/treatments/${c.slug}` as AppPath),
     ...treatments.map((t) => treatmentHref(t) as AppPath),
