@@ -446,7 +446,12 @@
       "secondary": "Come funzionano i denti in un giorno",
       "badge": "TAC 3D e laboratorio digitale sotto lo stesso tetto",
       "imageAlt": "La Dr.ssa Donela Dede con una paziente ad Albania Dental Clinic",
-      "scroll": "Scorri"
+      "scroll": "Scorri",
+      "resultAlt": "Il nuovo sorriso di un paziente ad Albania Dental Clinic",
+      "videoAlt": "Fresatura dei nuovi denti nel nostro laboratorio interno",
+      "labAlt": "Un'arcata in zirconia realizzata nel nostro laboratorio",
+      "showSlide": "Mostra immagine {n}",
+      "gallery": "Risultati della nostra clinica"
     },
     "trust": [
       "Denti fissi in un giorno",

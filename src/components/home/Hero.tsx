@@ -1,17 +1,39 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/Button";
-import { ArchImage } from "@/components/ui/ArchImage";
+import { HeroGallery, HeroShowcase } from "@/components/home/HeroMedia";
 import { stagger } from "@/lib/style";
+
+const IMG = "/images/hero";
 
 /**
  * Same-day teeth hero — dark "obsidian" split layout.
- * Motion is CSS only (.rise / .unveil / .fade-in), slow and calm.
- * TODO: when a high-resolution photo or a short clinic video is available, it can become a
- * full-bleed background here (current photos are too small to be shown full-width sharply).
+ * Left: headline + CTAs (CSS load-in). Right: lab video and patient results in an arched
+ * stage with thumbnails. Below: a drifting, draggable strip of results.
  */
 export function Hero() {
   const t = useTranslations("home.hero");
+  const result = t("resultAlt");
+
+  const slides = [
+    { src: "/videos/hero-milling-poster.webp", video: "/videos/hero-milling.mp4", alt: t("videoAlt") },
+    { src: `${IMG}/patient-smile-1.webp`, alt: result },
+    { src: `${IMG}/patient-with-doctor.webp`, alt: t("imageAlt") },
+    { src: `${IMG}/patient-smile-2.webp`, alt: result },
+    { src: `${IMG}/patient-smile-3.webp`, alt: result },
+    { src: `${IMG}/zirconia-arch.webp`, alt: t("labAlt") },
+  ].map((slide, i) => ({ ...slide, label: t("showSlide", { n: i + 1 }) }));
+
+  const gallery = [
+    "smile-closeup-1",
+    "patient-smile-1",
+    "smile-closeup-2",
+    "zirconia-arch",
+    "patient-smile-2",
+    "smile-closeup-3",
+    "patient-with-doctor",
+    "patient-smile-3",
+  ].map((name) => ({ src: `${IMG}/${name}.webp`, alt: result }));
 
   return (
     <section className="obsidian relative isolate overflow-clip">
@@ -20,7 +42,7 @@ export function Hero() {
         <div className="absolute right-[2%] top-1/2 size-208 -translate-y-1/2 bg-[radial-gradient(closest-side,rgb(15_106_76/0.3),transparent)]" />
       </div>
 
-      <div className="container-luxe grid items-center gap-16 pb-24 pt-16 lg:min-h-[calc(100svh-7rem)] lg:grid-cols-[1.15fr_0.85fr] lg:pb-28 lg:pt-20">
+      <div className="container-luxe grid items-center gap-16 pb-16 pt-16 lg:grid-cols-[1.05fr_0.95fr] lg:pb-20 lg:pt-20">
         <div>
           <p className="eyebrow rise text-brand-leaf" style={stagger(0)}>
             {t("eyebrow")}
@@ -74,41 +96,13 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="relative mx-auto w-full max-w-88 lg:mr-0 lg:max-w-[24rem]">
-          {/* Thin offset ring around the arch */}
-          <div
-            aria-hidden
-            className="arch fade-in absolute -inset-4 border border-brand-leaf/25 [--arch-v:29%]"
-            style={stagger(3)}
-          />
-          <ArchImage
-            src="/images/team/dr-donela-dede-desk.webp"
-            alt={t("imageAlt")}
-            animate="load"
-            priority
-            ratio="aspect-[9/16]"
-            position="50% 30%"
-            sizes="(min-width: 1024px) 32rem, 30rem"
-            quality={90}
-            className="relative shadow-soft"
-          />
-
-          {/* 3D scan detail */}
-          <div
-            className="unveil absolute -left-10 bottom-12 w-[44%] rounded-xl border border-white/10 bg-brand-obsidian-soft/80 p-2 shadow-soft backdrop-blur sm:-left-16"
-            style={stagger(4)}
-          >
-            <div className="relative aspect-3/4 overflow-clip rounded-lg">
-              <Image
-                src="/images/lab/implant-bridge-design.webp"
-                alt=""
-                fill
-                sizes="180px"
-                className="object-cover"
-              />
-            </div>
-          </div>
+        <div className="unveil mx-auto w-full max-w-xl lg:mr-0" style={stagger(3)}>
+          <HeroShowcase slides={slides} />
         </div>
+      </div>
+
+      <div className="rise border-t border-white/8 pb-14 pt-8" style={stagger(6)}>
+        <HeroGallery items={gallery} label={t("gallery")} />
       </div>
     </section>
   );

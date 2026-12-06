@@ -320,7 +320,12 @@
       "secondary": "How same-day teeth work",
       "badge": "3D CT scan and digital lab under one roof",
       "imageAlt": "Dr. Donela Dede with a patient at Albania Dental Clinic",
-      "scroll": "Scroll"
+      "scroll": "Scroll",
+      "resultAlt": "A patient's new smile at Albania Dental Clinic",
+      "videoAlt": "New teeth being milled in our in-house laboratory",
+      "labAlt": "A zirconia arch made in our laboratory",
+      "showSlide": "Show image {n}",
+      "gallery": "Results from our clinic"
     },
     "trust": [
       "Same-day fixed teeth",

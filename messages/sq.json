@@ -446,7 +446,12 @@
       "secondary": "Si funksionojnë dhëmbët në një ditë",
       "badge": "Skaner 3D CT dhe laborator dixhital nën të njëjtin çati",
       "imageAlt": "Dr. Donela Dede me një paciente në Albania Dental Clinic",
-      "scroll": "Lëviz"
+      "scroll": "Lëviz",
+      "resultAlt": "Buzëqeshja e re e një pacienti në Albania Dental Clinic",
+      "videoAlt": "Frezimi i dhëmbëve të rinj në laboratorin tonë",
+      "labAlt": "Hark zirkoni i prodhuar në laboratorin tonë",
+      "showSlide": "Shfaq foton {n}",
+      "gallery": "Rezultate nga klinika jonë"
     },
     "trust": [
       "Dhëmbë fiks në një ditë",
