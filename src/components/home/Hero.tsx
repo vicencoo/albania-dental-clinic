@@ -2,6 +2,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/Button";
 import { HeroGallery, HeroShowcase } from "@/components/home/HeroMedia";
+import { site } from "@/content/site";
 import { stagger } from "@/lib/style";
 
 const IMG = "/images/hero";
@@ -13,6 +14,7 @@ const IMG = "/images/hero";
  */
 export function Hero() {
   const t = useTranslations("home.hero");
+  const tUi = useTranslations("ui");
   const result = t("resultAlt");
 
   const slides = [
@@ -75,6 +77,14 @@ export function Hero() {
               icon="arrow"
             >
               {t("secondary")}
+            </Button>
+            <Button
+              external={site.social.instagram}
+              variant="outline-light"
+              leadingIcon="instagram"
+              icon={null}
+            >
+              {tUi("instagram")}
             </Button>
           </div>
 

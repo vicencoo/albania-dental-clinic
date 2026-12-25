@@ -22,7 +22,8 @@ export function Footer() {
     !isPlaceholder(site.social.instagram) && { icon: "instagram" as const, href: site.social.instagram, label: "Instagram" },
     !isPlaceholder(site.social.facebook) && { icon: "facebook" as const, href: site.social.facebook, label: "Facebook" },
     wa && { icon: "whatsapp" as const, href: wa, label: "WhatsApp" },
-  ].filter(Boolean) as { icon: "instagram" | "facebook" | "whatsapp"; href: string; label: string }[];
+    !isPlaceholder(site.mapUrl) && { icon: "pin" as const, href: site.mapUrl, label: t("ui.location") },
+  ].filter(Boolean) as { icon: "instagram" | "facebook" | "whatsapp" | "pin"; href: string; label: string }[];
 
   return (
     <footer className="relative mt-auto overflow-clip bg-brand-obsidian text-sm text-brand-white/60">

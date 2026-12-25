@@ -15,7 +15,7 @@ export const site = {
     country: "AL",
   },
   geo: { lat: "[LAT]", lng: "[LNG]" },
-  mapUrl: "[MAP_URL]",
+  mapUrl: "https://maps.app.goo.gl/ktbgapqXhrCV661P7",
   hours: [
     { days: "[DAYS]", open: "[OPEN]", close: "[CLOSE]" },
   ],
