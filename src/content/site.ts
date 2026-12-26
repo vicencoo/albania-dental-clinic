@@ -1,23 +1,23 @@
 /**
- * Global clinic details. Every value is a placeholder until confirmed by the clinic.
+ * Global clinic details. Values in [BRACKETS] are placeholders and stay hidden on the site.
  */
 export const site = {
   name: "Albania Dental Clinic",
   leadDoctor: "Dr. Donela Dede",
   domain: "https://www.albaniadentalvlore.al", // e.g. "https://www.example.com" — used for sitemap, canonical & hreflang
-  phone: "[PHONE]",
+  phone: "+355 69 729 8567",
   whatsapp: "355697298567", // international format without "+" or spaces, for wa.me links
-  email: "[EMAIL]",
+  email: "doneladede123@gmail.com",
   address: {
-    street: "[ADDRESS]",
+    street: "Rruga Mis Durhan Nr. 503",
     city: "Vlorë",
-    postalCode: "[POSTAL_CODE]",
+    postalCode: "9400",
     country: "AL",
   },
-  geo: { lat: "[LAT]", lng: "[LNG]" },
+  geo: { lat: "40.464191", lng: "19.4770503" },
   mapUrl: "https://maps.app.goo.gl/ktbgapqXhrCV661P7",
   hours: [
-    { days: "[DAYS]", open: "[OPEN]", close: "[CLOSE]" },
+    { days: "monSat", open: "08:30", close: "19:30" }, // days = translation key in ui.days
   ],
   social: {
     instagram: "https://www.instagram.com/albaniadental_clinic/",

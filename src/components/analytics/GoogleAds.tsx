@@ -36,7 +36,7 @@ if (googleTagsEnabled) ensureGtag();
 /**
  * Google Ads tag + Google Tag Manager (Analytics) with Consent Mode v2 ("basic" mode):
  * gtag.js / gtm.js are NOT downloaded until the visitor clicks "Accept", so nothing is sent to Google before that.
- * Also reports a "whatsapp" conversion for any click on a wa.me link.
+ * Also reports a "whatsapp" or "phone" conversion for any click on a wa.me or tel: link.
  */
 export function GoogleAds() {
   const consent = useConsent();
@@ -52,12 +52,12 @@ export function GoogleAds() {
     }
   }, [consent, accepted]);
 
-  // One delegated listener covers every WhatsApp link on the site.
+  // One delegated listener covers every WhatsApp and phone link on the site.
   useEffect(() => {
     if (!googleAds.id || !accepted) return;
     const onClick = (e: MouseEvent) => {
-      const link = (e.target as Element | null)?.closest?.('a[href^="https://wa.me/"]');
-      if (link) trackConversion("whatsapp");
+      const link = (e.target as Element | null)?.closest?.('a[href^="https://wa.me/"], a[href^="tel:"]');
+      if (link) trackConversion(link.getAttribute("href")!.startsWith("tel:") ? "phone" : "whatsapp");
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);

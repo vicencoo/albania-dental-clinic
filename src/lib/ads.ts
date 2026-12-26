@@ -9,6 +9,7 @@ export const googleAds = {
   labels: {
     lead: process.env.NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL ?? "",
     whatsapp: process.env.NEXT_PUBLIC_GOOGLE_ADS_WHATSAPP_LABEL ?? "",
+    phone: process.env.NEXT_PUBLIC_GOOGLE_ADS_PHONE_LABEL ?? "",
   },
 };
 

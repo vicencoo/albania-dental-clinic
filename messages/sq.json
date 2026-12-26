@@ -246,6 +246,7 @@
     "phone": "Telefoni",
     "email": "Email",
     "hours": "Orari",
+    "days": { "monSat": "E hënë–E shtunë" },
     "openMap": "Hap në Google Maps",
     "published": "Publikuar",
     "backToBlog": "Kthehu te blogu",

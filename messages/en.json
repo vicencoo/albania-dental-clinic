@@ -238,6 +238,7 @@
     "phone": "Phone",
     "email": "Email",
     "hours": "Opening hours",
+    "days": { "monSat": "Monday–Saturday" },
     "openMap": "Open in Google Maps",
     "published": "Published",
     "backToBlog": "Back to the blog",

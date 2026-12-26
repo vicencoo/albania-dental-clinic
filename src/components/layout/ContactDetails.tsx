@@ -31,7 +31,7 @@ export function ContactDetails() {
       icon: "clock",
       label: t("hours"),
       value: site.hours
-        .map((h) => `${h.days} ${h.open}–${h.close}`)
+        .map((h) => `${t(`days.${h.days}`)} ${h.open}–${h.close}`)
         .join(" · "),
     },
   ].filter(Boolean) as {
