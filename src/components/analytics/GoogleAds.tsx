@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import Script from "next/script";
-import { googleAds, trackConversion } from "@/lib/ads";
+import { googleAds, googleTagsEnabled, gtmId, trackConversion } from "@/lib/ads";
 import { useConsent } from "@/lib/consent";
 
 const DENIED = {
@@ -19,7 +19,7 @@ const GRANTED = {
   analytics_storage: "granted",
 } as const;
 
-/** Defines window.gtag and sets Consent Mode v2 defaults to "denied" (runs once, before gtag.js). */
+/** Defines window.gtag and sets Consent Mode v2 defaults to "denied" (runs once, before gtag.js / gtm.js). */
 function ensureGtag() {
   if (typeof window === "undefined" || window.gtag) return;
   window.dataLayer = window.dataLayer ?? [];
@@ -31,11 +31,11 @@ function ensureGtag() {
   window.gtag("consent", "default", DENIED);
 }
 
-if (googleAds.id) ensureGtag();
+if (googleTagsEnabled) ensureGtag();
 
 /**
- * Google Ads tag with Consent Mode v2 ("basic" mode):
- * gtag.js is NOT downloaded until the visitor clicks "Accept", so nothing is sent to Google before that.
+ * Google Ads tag + Google Tag Manager (Analytics) with Consent Mode v2 ("basic" mode):
+ * gtag.js / gtm.js are NOT downloaded until the visitor clicks "Accept", so nothing is sent to Google before that.
  * Also reports a "whatsapp" conversion for any click on a wa.me link.
  */
 export function GoogleAds() {
@@ -43,9 +43,13 @@ export function GoogleAds() {
   const accepted = consent === "accepted";
 
   useEffect(() => {
-    if (!googleAds.id || !consent) return;
+    if (!googleTagsEnabled || !consent) return;
     ensureGtag();
     window.gtag!("consent", "update", accepted ? GRANTED : DENIED);
+    // GTM's standard bootstrap event, pushed once before gtm.js loads.
+    if (accepted && gtmId && !window.dataLayer!.some((e) => (e as { event?: string })?.event === "gtm.js")) {
+      window.dataLayer!.push({ "gtm.start": Date.now(), event: "gtm.js" });
+    }
   }, [consent, accepted]);
 
   // One delegated listener covers every WhatsApp link on the site.
@@ -59,17 +63,28 @@ export function GoogleAds() {
     return () => document.removeEventListener("click", onClick);
   }, [accepted]);
 
-  if (!googleAds.id || !accepted) return null;
+  if (!accepted) return null;
 
   return (
-    <Script
-      id="google-ads"
-      src={`https://www.googletagmanager.com/gtag/js?id=${googleAds.id}`}
-      strategy="afterInteractive"
-      onLoad={() => {
-        window.gtag!("js", new Date());
-        window.gtag!("config", googleAds.id);
-      }}
-    />
+    <>
+      {googleAds.id && (
+        <Script
+          id="google-ads"
+          src={`https://www.googletagmanager.com/gtag/js?id=${googleAds.id}`}
+          strategy="afterInteractive"
+          onLoad={() => {
+            window.gtag!("js", new Date());
+            window.gtag!("config", googleAds.id);
+          }}
+        />
+      )}
+      {gtmId && (
+        <Script
+          id="google-tag-manager"
+          src={`https://www.googletagmanager.com/gtm.js?id=${gtmId}`}
+          strategy="afterInteractive"
+        />
+      )}
+    </>
   );
 }

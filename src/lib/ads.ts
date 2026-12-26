@@ -12,6 +12,12 @@ export const googleAds = {
   },
 };
 
+/** Google Tag Manager container (Google Analytics is configured inside GTM). */
+export const gtmId = process.env.NEXT_PUBLIC_GTM_ID || "GTM-NK89NJ6B";
+
+/** True when any Google tag is configured (Ads or Tag Manager). */
+export const googleTagsEnabled = Boolean(googleAds.id || gtmId);
+
 export type ConversionKind = keyof typeof googleAds.labels;
 
 type Gtag = (...args: unknown[]) => void;
