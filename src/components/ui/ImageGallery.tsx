@@ -5,17 +5,21 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Icon } from "@/components/ui/Icon";
 
-export interface ApartmentGalleryProps {
+export interface ImageGalleryProps {
   images: string[];
   title: string;
+  /** Optional text under each thumbnail, in the same order as images. */
+  captions?: { title: string; text: string }[];
 }
 
 /**
  * Gallery with a native <dialog> lightbox (focus trap + Esc for free).
  * Open/close animation is CSS via the [open] state.
  */
-export function ApartmentGallery({ images, title }: ApartmentGalleryProps) {
+export function ImageGallery({ images, title, captions }: ImageGalleryProps) {
   const t = useTranslations("ui");
+  const altText = (i: number) =>
+    captions?.[i].title ?? `${title} — ${i + 1}/${images.length}`;
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [index, setIndex] = useState<number | null>(null);
 
@@ -55,13 +59,19 @@ export function ApartmentGallery({ images, title }: ApartmentGalleryProps) {
             >
               <Image
                 src={src}
-                alt={`${title} — ${i + 1}/${images.length}`}
+                alt={altText(i)}
                 width={1200}
                 height={900}
                 sizes="(min-width: 768px) 33vw, 50vw"
                 className="zoom-target block h-auto w-full"
               />
             </button>
+            {captions && (
+              <div className="px-2 pb-5 pt-4">
+                <p className="font-heading text-xl leading-snug">{captions[i].title}</p>
+                <p className="mt-1 text-sm text-brand-muted">{captions[i].text}</p>
+              </div>
+            )}
           </li>
         ))}
       </ul>
@@ -73,10 +83,10 @@ export function ApartmentGallery({ images, title }: ApartmentGalleryProps) {
         className="m-auto max-h-[92vh] w-[min(92vw,72rem)] bg-transparent p-0 opacity-0 transition-[opacity,display,overlay] duration-300 transition-discrete backdrop:bg-brand-forest/85 backdrop:backdrop-blur-sm open:opacity-100 starting:open:opacity-0"
       >
         {index !== null && (
-          <div className="relative aspect-3/2 w-full overflow-clip rounded-3xl">
+          <div className="relative h-[78vh] w-full">
             <Image
               src={images[index]}
-              alt={`${title} — ${index + 1}/${images.length}`}
+              alt={altText(index)}
               fill
               sizes="92vw"
               className="object-contain"

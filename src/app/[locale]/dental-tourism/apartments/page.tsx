@@ -1,6 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { ApartmentGallery } from "@/components/tourism/ApartmentGallery";
 import { CTABand } from "@/components/ui/CTABand";
+import { ImageGallery } from "@/components/ui/ImageGallery";
 import { PageHero } from "@/components/ui/PageHero";
 import { apartmentImages } from "@/content/apartments";
 import { asLocale } from "@/lib/locale";
@@ -39,7 +39,7 @@ export default async function DentalTourismApartmentsPage({ params }: Props) {
             </p>
           </div>
           <div className="reveal">
-            <ApartmentGallery images={apartmentImages} title={t(`pages.${KEY}.title`)} />
+            <ImageGallery images={apartmentImages} title={t(`pages.${KEY}.title`)} />
           </div>
         </div>
       </section>

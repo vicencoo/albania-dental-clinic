@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
 import { connection } from "next/server";
 import { staticRoutes } from "@/content/navigation";
-import { publishedTeam } from "@/content/team";
 import { publishedTestimonials } from "@/content/testimonials";
 import { treatmentCategories, treatments, treatmentHref } from "@/content/treatments";
 import type { AppPath } from "@/content/types";
@@ -24,7 +23,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const dynamicRoutes: AppPath[] = [
     ...treatmentCategories.map((c) => `/treatments/${c.slug}` as AppPath),
     ...treatments.map((t) => treatmentHref(t) as AppPath),
-    ...publishedTeam.filter((m) => !m.isLead).map((m) => `/clinic/team/${m.slug}` as AppPath),
     ...publishedTestimonials.map((t) => `/results/patient-stories/${t.slug}` as AppPath),
   ];
 

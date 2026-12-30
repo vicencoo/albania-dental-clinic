@@ -237,7 +237,6 @@
     "after": "Pas",
     "compare": "Krahasimi para dhe pas",
     "compareSlider": "Lëvizni për të krahasuar para dhe pas",
-    "all": "Të gjitha",
     "followUs": "Na ndiqni në Instagram",
     "instagram": "Instagram",
     "location": "Vendndodhja",
@@ -497,7 +496,7 @@
     "results": {
       "eyebrow": "Rezultatet",
       "title": "Rezultate që flasin vetë",
-      "text": "Një urë e vjetër e zëvendësuar me një punim të ri mbi implante. E ndarë me pëlqimin e pacientit.",
+      "text": "Lëvizni rrëshqitësin dhe shihni ndryshimin para dhe pas trajtimit në klinikën tonë.",
       "cta": "Shiko më shumë rezultate"
     },
     "team": {
@@ -680,6 +679,8 @@
     "eyebrow": "Drejtuese e klinikës",
     "intro": "Dr. Donela Dede drejton Albania Dental Clinic dhe është kirurgia që qëndron pas trajtimeve të dhëmbëve në një ditë.",
     "specialtiesTitle": "Fushat e punës",
+    "certificatesTitle": "Certifikatat",
+    "certificatesIntro": "Trajnime dhe kualifikime në implantologji, endodonti dhe estetikë dentare.",
     "approachTitle": "Qasja e saj",
     "approach": [
       {
@@ -698,8 +699,7 @@
     "imageAlt": "Dr. Donela Dede në Albania Dental Clinic"
   },
   "teamPage": {
-    "intro": "Pas çdo buzëqeshjeje qëndron një ekip: mjekë, asistentë dhe teknikë dentarë që punojnë krah për krah në të njëjtën klinikë.",
-    "comingSoon": "Profilet e të gjithë ekipit do të publikohen së shpejti."
+    "intro": "Pas çdo buzëqeshjeje qëndron një ekip: mjekë, asistentë dhe teknikë dentarë që punojnë krah për krah në të njëjtën klinikë."
   },
   "technologyPage": {
     "intro": "Këtu teknologjia nuk është luks — është ajo që lejon diagnozë të saktë, kirurgji më të butë dhe dhëmbë gati në të njëjtën ditë."

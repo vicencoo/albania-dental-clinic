@@ -10,32 +10,26 @@ export interface TeamCardProps {
   member: TeamMember;
 }
 
+/** Photo, name and role. Only members with a detail page (href) are clickable. */
 export function TeamCard({ member }: TeamCardProps) {
   const locale = useLocale() as AppLocale;
-  const href = member.isLead
-    ? "/clinic/dr-donela-dede"
-    : `/clinic/team/${member.slug}`;
 
-  return (
-    <Link
-      href={href}
-      className="lift group block overflow-clip rounded-4xl bg-brand-white"
-    >
+  const content = (
+    <>
       <div
         className="arch relative aspect-4/5 bg-brand-porcelain"
         style={{ "--arch-v": "40%" } as CSSProperties}
       >
-        {member.photo ? (
-          <Image
-            src={member.photo}
-            alt={member.name}
-            fill
-            sizes="(min-width: 1024px) 25vw, 50vw"
-            className="reveal-img-zoom zoom-target object-cover object-top"
-          />
-        ) : (
-          <span className="absolute inset-0 grid place-items-center text-brand-gold">
-            <Icon name="user" className="size-14" />
+        <Image
+          src={member.photo}
+          alt={member.name}
+          fill
+          sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+          className="reveal-img-zoom zoom-target object-cover object-top"
+        />
+        {member.href && (
+          <span className="absolute bottom-4 right-4 grid size-11 place-items-center rounded-full bg-brand-white text-brand-green">
+            <Icon name="arrow" className="size-5" />
           </span>
         )}
       </div>
@@ -47,6 +41,16 @@ export function TeamCard({ member }: TeamCardProps) {
           {member.role[locale]}
         </p>
       </div>
+    </>
+  );
+
+  const className = "block h-full overflow-clip rounded-4xl bg-brand-white";
+
+  return member.href ? (
+    <Link href={member.href} className={`lift group ${className}`}>
+      {content}
     </Link>
+  ) : (
+    <div className={className}>{content}</div>
   );
 }

@@ -10,17 +10,16 @@ aim for < 150 KB per photo.
 | `flags/`      | Language-switcher flags (64 px)                                  |
 | `clinic/`     | Exterior, reception, waiting room, treatment rooms, CBCT, X-ray |
 | `lab/`        | Milling unit, printer/furnace, CAD designs, technicians at work |
-| `team/`       | Dr. Donela Dede (portrait + at her desk)                        |
+| `team/`       | Team portraits, Dr. Donela Dede at her desk and her certificates |
 | `../videos/`  | Lab clips (H.264, no audio) with WebP posters                   |
 
 ## Still needed
 
-- **results/** — before/after photos per case: `<slug>-before.webp` and `<slug>-after.webp`,
+- **results/** — before/after photos per case: `case-N-before.webp` and `case-N-after.webp`,
   same framing and lighting, **only with signed written patient consent**
-  (add the case in `src/content/results.ts` with `consentConfirmed: true`).
+  (add the case in `src/content/results.ts`).
 - **apartments/** — photos of the clinic's apartments (any names), then list them in
   `src/content/apartments.ts` (`apartmentImages`).
 - **discover/** — one photo per place on Discover Albania, picked up automatically:
   `riviera.webp`, `tirana.webp`, `vlora.webp`, `berat.webp` (`.jpg`/`.png` also work).
   Use photos you own or that are licensed for commercial use.
-- **team/** — portraits of the other team members, named `<slug>.webp`.

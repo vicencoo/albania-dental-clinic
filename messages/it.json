@@ -237,7 +237,6 @@
     "after": "Dopo",
     "compare": "Confronto prima e dopo",
     "compareSlider": "Sposta per confrontare prima e dopo",
-    "all": "Tutti",
     "followUs": "Seguici su Instagram",
     "instagram": "Instagram",
     "location": "Posizione",
@@ -497,7 +496,7 @@
     "results": {
       "eyebrow": "Risultati",
       "title": "Un lavoro che si vede",
-      "text": "Un vecchio ponte sostituito con un nuovo restauro su impianti. Condiviso con il consenso del paziente.",
+      "text": "Sposta il cursore e guarda la differenza prima e dopo il trattamento nella nostra clinica.",
       "cta": "Vedi altri risultati"
     },
     "team": {
@@ -680,6 +679,8 @@
     "eyebrow": "Direttrice della clinica",
     "intro": "La Dr.ssa Donela Dede guida Albania Dental Clinic ed è la chirurga dietro i trattamenti di denti in un giorno.",
     "specialtiesTitle": "Aree di attività",
+    "certificatesTitle": "Certificati",
+    "certificatesIntro": "Formazione e qualifiche in implantologia, endodonzia ed estetica dentale.",
     "approachTitle": "Il suo approccio",
     "approach": [
       {
@@ -698,8 +699,7 @@
     "imageAlt": "La Dr.ssa Donela Dede ad Albania Dental Clinic"
   },
   "teamPage": {
-    "intro": "Dietro ogni sorriso c'è un team: medici, assistenti e odontotecnici che lavorano fianco a fianco nella stessa clinica.",
-    "comingSoon": "I profili di tutto il team saranno pubblicati a breve."
+    "intro": "Dietro ogni sorriso c'è un team: medici, assistenti e odontotecnici che lavorano fianco a fianco nella stessa clinica."
   },
   "technologyPage": {
     "intro": "Qui la tecnologia non è un lusso: è ciò che permette una diagnosi accurata, una chirurgia più delicata e denti pronti in giornata."

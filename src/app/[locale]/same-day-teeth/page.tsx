@@ -54,7 +54,7 @@ export default async function SameDayTeethPage({ params }: Props) {
                 before={featured.beforeImage}
                 after={featured.afterImage}
                 alt={featured.title[locale]}
-                ratio="aspect-[622/274]"
+                ratio="aspect-[16/9]"
               />
             </div>
           ) : (

@@ -35,14 +35,24 @@ export interface Treatment {
 /* --------------------------------------------------------------------- Team */
 
 export interface TeamMember {
-  slug: string;
   name: string;
   role: LocalizedString;
+  photo: string;
+  /** Only members with a detail page have one; the others are shown as plain cards. */
+  href?: AppPath;
+}
+
+export interface Certificate {
+  image: string;
+  title: string;
+  issuer: string;
+  year: number;
+}
+
+export interface Doctor extends TeamMember {
   specialties: LocalizedString[];
   bio: LocalizedString;
-  photo?: string;
-  /** Lead doctor has a dedicated page at /clinic/dr-donela-dede */
-  isLead?: boolean;
+  certificates: Certificate[];
 }
 
 /* ----------------------------------------------------------- Dental tourism */
@@ -61,15 +71,10 @@ export interface Package {
 /* ------------------------------------------------------------------ Results */
 
 export interface ResultCase {
-  slug: string;
-  treatment: string;
-  category: TreatmentCategorySlug;
+  /** Used as the image alt text and on the home page preview. */
   title: LocalizedString;
-  description: LocalizedString;
   beforeImage: string;
   afterImage: string;
-  /** MUST be true (written patient consent on file) before a case is published. */
-  consentConfirmed: boolean;
 }
 
 export interface Testimonial {

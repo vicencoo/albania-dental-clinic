@@ -29,9 +29,9 @@ export default async function HomePage({ params }: Props) {
     <>
       <Hero />
       <TrustStrip />
-      <OneRoofSection />
-      <TreatmentsPreview />
       <ResultsPreview />
+      <TreatmentsPreview />
+      <OneRoofSection />
       <TeamPreview />
       <EnvironmentPreview />
       <TourismPreview />

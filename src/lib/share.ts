@@ -8,7 +8,6 @@
 import { getTranslations } from "next-intl/server";
 import { categorySeo, pageSeo, treatmentSeo } from "@/content/seo";
 import { siteUrl } from "@/content/site";
-import { getTeamMember } from "@/content/team";
 import { getCategory, getTreatment } from "@/content/treatments";
 import { routing, type AppLocale } from "@/i18n/routing";
 import { urlFor } from "@/sanity/client";
@@ -152,13 +151,6 @@ export async function resolveShareCard(locale: AppLocale, rawPath: string): Prom
           ? urlFor(post.mainImage).width(560).height(630).fit("crop").format("jpg").quality(85).url()
           : card.photo,
       };
-    }
-  }
-
-  if (segments[0] === "clinic" && segments[1] === "team" && segments[2]) {
-    const member = getTeamMember(segments[2]);
-    if (member && !/^\[.*\]$/.test(member.name)) {
-      return { ...card, title: member.name, subtitle: member.role[locale], photo: member.photo ?? card.photo };
     }
   }
 

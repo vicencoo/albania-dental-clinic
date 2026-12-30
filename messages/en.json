@@ -229,7 +229,6 @@
     "after": "After",
     "compare": "Before and after comparison",
     "compareSlider": "Move to compare before and after",
-    "all": "All",
     "followUs": "Follow us on Instagram",
     "instagram": "Instagram",
     "location": "Location",
@@ -371,7 +370,7 @@
     "results": {
       "eyebrow": "Results",
       "title": "Work you can see",
-      "text": "An old bridge replaced with a new implant-supported restoration. Shared with the patient's consent.",
+      "text": "Move the slider to see the difference before and after treatment at our clinic.",
       "cta": "See more results"
     },
     "team": {
@@ -554,6 +553,8 @@
     "eyebrow": "Clinic director",
     "intro": "Dr. Donela Dede leads Albania Dental Clinic and is the surgeon behind its same-day teeth treatments.",
     "specialtiesTitle": "Areas of practice",
+    "certificatesTitle": "Certificates",
+    "certificatesIntro": "Training and qualifications in implantology, endodontics and aesthetic dentistry.",
     "approachTitle": "Her approach",
     "approach": [
       {
@@ -572,8 +573,7 @@
     "imageAlt": "Dr. Donela Dede at Albania Dental Clinic"
   },
   "teamPage": {
-    "intro": "Behind every smile is a team: doctors, assistants and dental technicians working side by side in the same clinic.",
-    "comingSoon": "Profiles of the whole team will be published soon."
+    "intro": "Behind every smile is a team: doctors, assistants and dental technicians working side by side in the same clinic."
   },
   "technologyPage": {
     "intro": "Technology is not a luxury here — it is what allows accurate diagnosis, gentler surgery and teeth ready on the same day."

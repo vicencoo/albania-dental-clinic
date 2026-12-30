@@ -15,15 +15,13 @@ export function TeamPreview() {
     <section className="obsidian relative overflow-clip py-28 lg:py-40">
       <div className="container-luxe relative grid items-center gap-16 lg:grid-cols-2">
         <div className="reveal-right relative mx-auto w-full max-w-sm">
-          {leadDoctor.photo && (
-            <ArchImage
-              src={leadDoctor.photo}
-              alt={leadDoctor.name}
-              ratio="aspect-[4/5]"
-              position="50% 20%"
-              className="shadow-soft"
-            />
-          )}
+          <ArchImage
+            src={leadDoctor.photo}
+            alt={leadDoctor.name}
+            ratio="aspect-[4/5]"
+            position="50% 20%"
+            className="shadow-soft"
+          />
           <span
             aria-hidden
             className="absolute -right-6 -top-6 size-28 rounded-full border border-brand-leaf/30"

@@ -3,6 +3,7 @@ import { DoctorProfile } from "@/components/clinic/DoctorProfile";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CTABand } from "@/components/ui/CTABand";
 import { Icon, type IconName } from "@/components/ui/Icon";
+import { ImageGallery } from "@/components/ui/ImageGallery";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { site } from "@/content/site";
@@ -45,6 +46,26 @@ export default async function ClinicDrDonelaDedePage({ params }: Props) {
       <section className="py-20 lg:py-28">
         <div className="container-luxe">
           <DoctorProfile member={leadDoctor} />
+        </div>
+      </section>
+
+      <section className="pb-20 lg:pb-28">
+        <div className="container-luxe">
+          <SectionHeading
+            title={t("drDede.certificatesTitle")}
+            intro={t("drDede.certificatesIntro")}
+            align="center"
+          />
+          <div className="reveal mt-12">
+            <ImageGallery
+              images={leadDoctor.certificates.map((c) => c.image)}
+              title={t("drDede.certificatesTitle")}
+              captions={leadDoctor.certificates.map((c) => ({
+                title: c.title,
+                text: `${c.issuer} · ${c.year}`,
+              }))}
+            />
+          </div>
         </div>
       </section>
 
